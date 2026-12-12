@@ -7,6 +7,7 @@ mod schema;
 mod utils;
 mod services;
 mod dtos;
+mod controllers;
 
 fn main() {
     load_env();
