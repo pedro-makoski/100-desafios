@@ -14,4 +14,11 @@ impl AppError {
             message: message.to_string(),
         };
     }
+
+    pub fn new_with_string(message: String, status_code: StatusCode) -> Self {
+        return AppError {
+            status_code: status_code.as_u16(),
+            message: message,
+        };
+    }
 }
