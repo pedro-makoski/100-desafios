@@ -10,7 +10,7 @@ pub fn get_value(key: String) -> Option<String> {
 
     match value {
         Ok(v) => Some(v),
-        Err(_) => None
+        Err(_) => None,
     }
 }
 

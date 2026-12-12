@@ -10,7 +10,10 @@ pub struct PaginationParams {
 
 impl PaginationParams {
     pub fn new(page: i64) -> Self {
-        return PaginationParams { page, per_page: SIZE_PAGE }
+        return PaginationParams {
+            page,
+            per_page: SIZE_PAGE,
+        };
     }
 
     pub fn details(&self) -> (i64, i64) {
