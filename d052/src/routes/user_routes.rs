@@ -8,7 +8,7 @@ pub fn create_user_routes() -> Router<DbPool> {
                 .post(create_user::create_user_controller))
         .route("/users/{id}", 
             get(get_user_by_id::get_user_by_id)
-                            .put(get_user_by_id::get_user_by_id)
+                            .put(put_user::put_user_controller)
                             .delete(delete_user::delete_user_controller)
         )
 }
