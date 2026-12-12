@@ -1,11 +1,10 @@
 use axum::http::StatusCode;
-use diesel::{PgConnection};
 use uuid::Uuid;
 use validator::Validate;
 
-use crate::{dtos::user_dtos::{CreateUpdateUserRequest, GetUserResponse}, models::{error::AppError, pagination::PaginatedResponse, user::UserPayload}, repositories::user_repository::{delete_user_in_db, exists_user_by_email, get_user_by_id, get_users, new_user, update_user}};
+use crate::{controllers::get_conection_on_pool::DbConn, dtos::user_dtos::{CreateUpdateUserRequest, GetUserResponse}, models::{error::AppError, pagination::PaginatedResponse, user::UserPayload}, repositories::user_repository::{delete_user_in_db, exists_user_by_email, get_user_by_id, get_users, new_user, update_user}};
 
-fn post_user(data: &CreateUpdateUserRequest, conn: &mut PgConnection) -> Result<GetUserResponse, AppError> {
+pub fn post_user(data: &CreateUpdateUserRequest, conn: &mut DbConn) -> Result<GetUserResponse, AppError> {
     match user_validate(data, conn) {
         Ok(v) => match new_user(v, conn) {
             Ok(v) => Ok(GetUserResponse::from(v)),
@@ -15,9 +14,9 @@ fn post_user(data: &CreateUpdateUserRequest, conn: &mut PgConnection) -> Result<
     }
 }
 
-fn put_user(userId: Uuid, data: &CreateUpdateUserRequest, conn: &mut PgConnection) -> Result<GetUserResponse, AppError> {
+pub fn put_user(user_id: Uuid, data: &CreateUpdateUserRequest, conn: &mut DbConn) -> Result<GetUserResponse, AppError> {
     match user_validate(data, conn) {
-        Ok(v) => match update_user(userId, v, conn) {
+        Ok(v) => match update_user(user_id, v, conn) {
             Ok(v) => Ok(GetUserResponse::from(v)),
             Err(e) => Err(e)
         }
@@ -25,21 +24,21 @@ fn put_user(userId: Uuid, data: &CreateUpdateUserRequest, conn: &mut PgConnectio
     }
 }
 
-fn delete_user(userId: Uuid, conn: &mut PgConnection) -> Result<(), AppError>{
-    match delete_user_in_db(userId, conn) {
+pub fn delete_user(user_id: Uuid, conn: &mut DbConn) -> Result<(), AppError>{
+    match delete_user_in_db(user_id, conn) {
         Some(v) => Err(v),
         None => Ok(())
     }
 }
 
-fn get_user(user_id: Uuid, conn: &mut PgConnection) -> Result<GetUserResponse, AppError> {
+pub fn get_user(user_id: Uuid, conn: &mut DbConn) -> Result<GetUserResponse, AppError> {
     match get_user_by_id(user_id, conn) {
         Ok(v) => Ok(GetUserResponse::from(v)),
         Err(e) => Err(e)
     }
 }
 
-fn get_users_service(page: i64, conn: &mut PgConnection) -> 
+pub fn get_users_service(page: i64, conn: &mut DbConn) -> 
     Result<PaginatedResponse<GetUserResponse>, AppError> {
     match get_users(page, conn) {
         Ok(r) => {
@@ -55,7 +54,7 @@ fn get_users_service(page: i64, conn: &mut PgConnection) ->
     }
 }
 
-fn user_validate(data: &CreateUpdateUserRequest, conn: &mut PgConnection) -> Result<UserPayload, AppError> {
+fn user_validate(data: &CreateUpdateUserRequest, conn: &mut DbConn) -> Result<UserPayload, AppError> {
     let email_exists = exists_user_by_email(&data.email, conn);
 
     if email_exists {

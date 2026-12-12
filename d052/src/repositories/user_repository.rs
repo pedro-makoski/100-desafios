@@ -1,21 +1,20 @@
 use axum::http::StatusCode;
 use diesel::{
-    OptionalExtension, PgConnection, QueryDsl, RunQueryDsl, SelectableHelper,
+    OptionalExtension, QueryDsl, RunQueryDsl, SelectableHelper,
     prelude::ExpressionMethods,
     result::Error as DieselError
 };
 use uuid::Uuid;
 
 use crate::{
-    models::{
+    controllers::get_conection_on_pool::DbConn, models::{
         error::AppError,
         pagination::{PaginatedResponse, PaginationParams},
         user::{User, UserPayload},
-    },
-    schema::users::{self, dsl::*},
+    }, schema::users::{self, dsl::*},
 };
 
-pub fn new_user(data: UserPayload, conn: &mut PgConnection) -> Result<User, AppError> {
+pub fn new_user(data: UserPayload, conn: &mut DbConn) -> Result<User, AppError> {
     diesel::insert_into(users::table)
         .values(&data)
         .returning(User::as_returning())
@@ -26,7 +25,7 @@ pub fn new_user(data: UserPayload, conn: &mut PgConnection) -> Result<User, AppE
 pub fn update_user(
     user_id: Uuid,
     data_to_save: UserPayload,
-    conn: &mut PgConnection,
+    conn: &mut DbConn,
 ) -> Result<User, AppError> {
     diesel::update(users.find(user_id))
         .set((
@@ -39,7 +38,7 @@ pub fn update_user(
         .map_err(|_| AppError::new("Erro ao editar usuário", StatusCode::BAD_REQUEST))
 }
 
-pub fn get_user_by_id(user_id: Uuid, conn: &mut PgConnection) -> Result<User, AppError> {
+pub fn get_user_by_id(user_id: Uuid, conn: &mut DbConn) -> Result<User, AppError> {
     let res = users
         .find(user_id)
         .select(User::as_select())
@@ -61,7 +60,7 @@ pub fn get_user_by_id(user_id: Uuid, conn: &mut PgConnection) -> Result<User, Ap
     }
 }
 
-pub fn exists_user_by_email(email_to_find: &String, conn: &mut PgConnection) -> bool {
+pub fn exists_user_by_email(email_to_find: &String, conn: &mut DbConn) -> bool {
     let res = users
         .filter(email.eq(email_to_find))
         .select(users::id)
@@ -75,7 +74,7 @@ pub fn exists_user_by_email(email_to_find: &String, conn: &mut PgConnection) -> 
 
 }
 
-pub fn get_users(page: i64, conn: &mut PgConnection) -> Result<PaginatedResponse<User>, AppError> {
+pub fn get_users(page: i64, conn: &mut DbConn) -> Result<PaginatedResponse<User>, AppError> {
     let pagination = PaginationParams::new(page);
 
     let total_items = match users::table.count().get_result(conn) {
@@ -109,7 +108,7 @@ pub fn get_users(page: i64, conn: &mut PgConnection) -> Result<PaginatedResponse
     }
 }
 
-pub fn delete_user_in_db(user_id: Uuid, conn: &mut PgConnection) -> Option<AppError> {
+pub fn delete_user_in_db(user_id: Uuid, conn: &mut DbConn) -> Option<AppError> {
     let res = diesel::delete(users.find(user_id))
         .execute(conn);
 
