@@ -55,3 +55,4 @@ Veja aqui nessa tabela os desafios criados:
 | 49 | Cifra de César | Codifica e decodifica mensagens de texto deslocando caracteres no alfabeto por um valor chave definido pelo usuário. |
 | 50 | Removedor de Duplicados em Vetor | Recebe um array desordenado e devolve uma nova lista contendo apenas elementos únicos, sem repetições. |
 | 51 | Calculadora de Troco Mínimo | Informa o valor da compra e o valor pago, retornando a menor quantidade possível de notas e moedas necessárias para o troco |
+| 52 | CRUD Básico com Rust | CRUD extremamente simples usando Rust para fins de aprendizado |
