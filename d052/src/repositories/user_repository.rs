@@ -1,9 +1,17 @@
 use axum::http::StatusCode;
-use diesel::{OptionalExtension, PgConnection, QueryDsl, RunQueryDsl, SelectableHelper, prelude::ExpressionMethods};
+use diesel::{
+    OptionalExtension, PgConnection, QueryDsl, RunQueryDsl, SelectableHelper,
+    prelude::ExpressionMethods,
+};
 use uuid::Uuid;
 
 use crate::{
-    models::{error::AppError, pagination::{PaginatedResponse, PaginationParams}, user::{User, UserPayload}}, schema::users::{self, dsl::*}
+    models::{
+        error::AppError,
+        pagination::{PaginatedResponse, PaginationParams},
+        user::{User, UserPayload},
+    },
+    schema::users::{self, dsl::*},
 };
 
 fn new_user(data: UserPayload, conn: &mut PgConnection) -> Result<User, AppError> {
@@ -11,22 +19,23 @@ fn new_user(data: UserPayload, conn: &mut PgConnection) -> Result<User, AppError
         .values(&data)
         .returning(User::as_returning())
         .get_result(conn)
-        .map_err(|_| AppError::new("Erro ao criar usuário", 
-        StatusCode::BAD_REQUEST))
+        .map_err(|_| AppError::new("Erro ao criar usuário", StatusCode::BAD_REQUEST))
 }
 
-fn update_user(user_id: Uuid, data_to_save: UserPayload, 
-        conn: &mut PgConnection) -> Result<User, AppError> {
+fn update_user(
+    user_id: Uuid,
+    data_to_save: UserPayload,
+    conn: &mut PgConnection,
+) -> Result<User, AppError> {
     diesel::update(users.find(user_id))
         .set((
             name_user.eq(&data_to_save.name_user),
             email.eq(&data_to_save.email),
-            born_date.eq(&data_to_save.born_date)    
-        ))   
+            born_date.eq(&data_to_save.born_date),
+        ))
         .returning(User::as_returning())
         .get_result(conn)
-        .map_err(| _ | AppError::new("Erro ao editar usuário", 
-            StatusCode::BAD_REQUEST))
+        .map_err(|_| AppError::new("Erro ao editar usuário", StatusCode::BAD_REQUEST))
 }
 
 fn get_user(user_id: Uuid, conn: &mut PgConnection) -> Result<User, AppError> {
@@ -39,11 +48,15 @@ fn get_user(user_id: Uuid, conn: &mut PgConnection) -> Result<User, AppError> {
     match res {
         Ok(v) => match v {
             Some(v) => Ok(v),
-            None => Err(AppError::new("Usuário não encontrado", 
-            StatusCode::NOT_FOUND))
+            None => Err(AppError::new(
+                "Usuário não encontrado",
+                StatusCode::NOT_FOUND,
+            )),
         },
-        Err(_) => Err(AppError::new("Erro ao procurar usuário", 
-            StatusCode::INTERNAL_SERVER_ERROR))
+        Err(_) => Err(AppError::new(
+            "Erro ao procurar usuário",
+            StatusCode::INTERNAL_SERVER_ERROR,
+        )),
     }
 }
 
@@ -52,8 +65,12 @@ fn get_users(page: i64, conn: &mut PgConnection) -> Result<PaginatedResponse<Use
 
     let total_items = match users::table.count().get_result(conn) {
         Ok(v) => v,
-        Err(e) => return Err(AppError::new("Erro ao consultar tamanho da tabela", 
-        StatusCode::INTERNAL_SERVER_ERROR))
+        Err(e) => {
+            return Err(AppError::new(
+                "Erro ao consultar tamanho da tabela",
+                StatusCode::INTERNAL_SERVER_ERROR,
+            ));
+        }
     };
 
     let data = users::table
@@ -63,14 +80,16 @@ fn get_users(page: i64, conn: &mut PgConnection) -> Result<PaginatedResponse<Use
         .load(conn);
 
     match data {
-        Ok(v) => Ok(PaginatedResponse::<User> { 
-            data: v, 
+        Ok(v) => Ok(PaginatedResponse::<User> {
+            data: v,
             page: pagination.page,
             per_page: pagination.per_page,
             total_items,
-            total_pages: pagination.calculate_total_pages(total_items)
+            total_pages: pagination.calculate_total_pages(total_items),
         }),
-        Err(_) => Err(AppError::new("Erro ao consultar os itens", 
-        StatusCode::INTERNAL_SERVER_ERROR))
+        Err(_) => Err(AppError::new(
+            "Erro ao consultar os itens",
+            StatusCode::INTERNAL_SERVER_ERROR,
+        )),
     }
 }

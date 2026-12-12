@@ -1,12 +1,11 @@
 use crate::utils::env::load_env;
 
-mod utils;
-mod models;
 mod db;
-mod schema;
+mod models;
 mod repositories;
+mod schema;
+mod utils;
 
 fn main() {
     load_env();
-
 }
