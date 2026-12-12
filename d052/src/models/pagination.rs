@@ -21,7 +21,7 @@ impl PaginationParams {
     }
 
     pub fn calculate_offset(&self) -> i64 {
-        (self.page - if self.page > 0 { 1 } else { 0 }) * self.per_page
+        (self.page - 1) * self.per_page
     }
 
     pub fn calculate_total_pages(&self, items_length: i64) -> i64 {
