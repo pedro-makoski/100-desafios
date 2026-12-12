@@ -19,7 +19,7 @@ pub fn new_user(data: UserPayload, conn: &mut DbConn) -> Result<User, AppError> 
         .values(&data)
         .returning(User::as_returning())
         .get_result(conn)
-        .map_err(|_| AppError::new("Erro ao criar usuário", StatusCode::BAD_REQUEST))
+        .map_err(|e| AppError::new_with_string(e.to_string(), StatusCode::BAD_REQUEST))
 }
 
 pub fn update_user(
