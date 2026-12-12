@@ -4,6 +4,7 @@ mod utils;
 mod models;
 mod db;
 mod schema;
+mod repositories;
 
 fn main() {
     load_env();
