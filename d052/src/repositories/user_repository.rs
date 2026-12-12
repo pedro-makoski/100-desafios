@@ -93,3 +93,13 @@ fn get_users(page: i64, conn: &mut PgConnection) -> Result<PaginatedResponse<Use
         )),
     }
 }
+
+fn delete_user(user_id: Uuid, conn: &mut PgConnection) -> Option<AppError> {
+    let res = diesel::delete(users.find(user_id))
+        .execute(conn);
+
+    match res {
+        Ok(_) => None,
+        Err(err) => Some(AppError::new("Erro ao deletar usuário", StatusCode::INTERNAL_SERVER_ERROR))
+    }
+}

@@ -5,6 +5,8 @@ mod models;
 mod repositories;
 mod schema;
 mod utils;
+mod services;
+mod dtos;
 
 fn main() {
     load_env();
