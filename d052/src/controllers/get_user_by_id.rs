@@ -3,7 +3,7 @@ use uuid::Uuid;
 
 use crate::{controllers::get_conection_on_pool::get_conection_on_pool, db::DbPool, dtos::user_dtos::GetUserResponse, models::error::AppError, services::user_service::get_user};
 
-pub fn get_user_by_id(
+pub async fn get_user_by_id(
     State(pool): State<DbPool>,
     Path(user_id): Path<Uuid>
 ) -> Result<(StatusCode, Json<GetUserResponse>), (StatusCode, Json<AppError>)> {

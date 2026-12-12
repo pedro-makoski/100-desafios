@@ -6,8 +6,6 @@ use diesel::r2d2::{ConnectionManager, Pool};
 pub type DbPool = Pool<ConnectionManager<PgConnection>>;
 
 pub fn create_db_pool() -> DbPool {
-    load_env();
-
     let db_url = get_value_and_stop_if_not_exists("DATABASE_URL".to_string());
 
     let manager = ConnectionManager
@@ -15,5 +13,5 @@ pub fn create_db_pool() -> DbPool {
     
     Pool::builder()
         .build(manager)
-        .expect("Falha ao criar o pool de conexões")
+        .expect("Falha ao criar o pool de conexões")    
 } 
