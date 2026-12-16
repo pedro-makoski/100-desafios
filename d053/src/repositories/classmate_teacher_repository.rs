@@ -1,0 +1,27 @@
+use diesel::{RunQueryDsl, QueryDsl, SelectableHelper, associations::HasTable, prelude::*};
+use uuid::Uuid;
+
+use crate::{db::DbConn, error::app_error::AppError, model::{aluno::Aluno, classmate_teacher::ClassmateTeacher, teacher::Teacher}, repositories::{aluno_repository::get_aluno_by_id, teacher_repository::get_teacher_by_id}, schema::{classmate_teacher, teacher}};
+
+pub fn post_classmate(data: ClassmateTeacher, conn: &mut DbConn) -> Result<ClassmateTeacher, AppError> {
+    get_teacher_by_id(data.teacher_id, 
+            conn)?;
+    get_aluno_by_id(data.classmate_id, 
+            conn)?;
+
+    diesel::insert_into(classmate_teacher::table)  
+        .values(&data)
+        .returning(ClassmateTeacher::as_select())
+        .get_result(conn)
+        .map_err(| _ | AppError::new_internal_server_error())
+}
+
+pub fn get_classmates_of_teacher(teacher_id: Uuid, conn: &mut DbConn) -> Result<Vec<Teacher>, AppError> {
+    let teacher = get_teacher_by_id(teacher_id, conn)?;
+
+    ClassmateTeacher::belonging_to(&teacher.teacher)
+        .inner_join(teacher::table)
+        .select(Teacher::as_select())
+        .load(conn)
+        .map_err(| _ | AppError::new_internal_server_error())
+}
