@@ -2,8 +2,10 @@ use diesel::{Selectable, associations::Associations, deserialize::Queryable, pre
 use serde::Serialize;
 use uuid::Uuid;
 
-use crate::{model::{aluno::Aluno, teacher::Teacher}, schema::classmate_teacher};
-
+use crate::{
+    model::{aluno::Aluno, teacher::Teacher},
+    schema::classmate_teacher,
+};
 
 #[derive(Insertable, Selectable, Queryable, Associations, Debug, Serialize)]
 #[diesel(table_name = classmate_teacher)]
@@ -12,5 +14,5 @@ use crate::{model::{aluno::Aluno, teacher::Teacher}, schema::classmate_teacher};
 #[diesel(belongs_to(Teacher, foreign_key = teacher_id))]
 pub struct ClassmateTeacher {
     pub classmate_id: Uuid,
-    pub teacher_id: Uuid
+    pub teacher_id: Uuid,
 }

@@ -4,7 +4,6 @@ use uuid::Uuid;
 
 use crate::{model::aluno::Aluno, schema::certificate_aluno};
 
-
 #[derive(Insertable, Queryable, Selectable, Debug, Serialize, Associations)]
 #[diesel(table_name = certificate_aluno)]
 #[diesel(check_for_backend(diesel::pg::Pg))]
@@ -13,5 +12,5 @@ pub struct CertificateAluno {
     id: Uuid,
     owner_certificate: Option<String>,
     name_cerficate: Option<String>,
-    aluno_id: Option<Uuid>
+    aluno_id: Option<Uuid>,
 }

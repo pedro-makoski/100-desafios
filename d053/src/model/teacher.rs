@@ -3,7 +3,10 @@ use serde::Serialize;
 use uuid::Uuid;
 use validator::Validate;
 
-use crate::{model::users::Users, schema::{rust_types::Especialization, teacher}};
+use crate::{
+    model::users::Users,
+    schema::{rust_types::Especialization, teacher},
+};
 
 #[derive(Queryable, Selectable, Insertable, Debug, Serialize, Associations)]
 #[diesel(table_name = teacher)]
@@ -11,5 +14,5 @@ use crate::{model::users::Users, schema::{rust_types::Especialization, teacher}}
 #[diesel(check_for_backend(diesel::pg::Pg))]
 pub struct Teacher {
     user_id: Uuid,
-    area: Option<Especialization>
+    area: Option<Especialization>,
 }

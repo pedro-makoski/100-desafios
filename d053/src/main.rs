@@ -1,5 +1,7 @@
-mod schema;
+mod db;
 mod model;
+mod repositories;
+mod schema;
 mod utils;
 
 fn main() {

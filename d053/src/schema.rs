@@ -9,7 +9,7 @@ pub mod sql_types {
 
 pub mod rust_types {
     use serde::{Deserialize, Serialize};
-    
+
     #[derive(Clone, Copy, Debug, Eq, PartialEq, diesel::types::Enum, Serialize, Deserialize)]
     #[diesel(sql_type = super::sql_types::Especialization)]
     pub enum Especialization {

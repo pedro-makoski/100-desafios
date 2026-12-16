@@ -10,5 +10,5 @@ use crate::{model::users::Users, schema::aluno};
 #[diesel(check_for_backend(diesel::pg::Pg))]
 pub struct Aluno {
     classmate_id: Uuid,
-    turm_name: Option<String> 
+    turm_name: Option<String>,
 }
