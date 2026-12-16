@@ -1,6 +1,7 @@
 use crate::utils::is_past_or_present::is_past_or_present;
 use chrono::NaiveDate;
 use diesel::prelude::Insertable;
+use diesel::query_builder::AsChangeset;
 use diesel::{Selectable, deserialize::Queryable};
 use serde::Serialize;
 use uuid::Uuid;
@@ -8,7 +9,7 @@ use validator::Validate;
 
 use crate::schema::users;
 
-#[derive(Insertable, Validate)]
+#[derive(Insertable, Validate, AsChangeset)]
 #[diesel(table_name = users)]
 pub struct UsersPayload {
     #[validate(length(

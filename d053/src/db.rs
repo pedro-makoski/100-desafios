@@ -1,6 +1,7 @@
 use axum::{Json, http::StatusCode};
 use diesel::{
-    PgConnection, r2d2::{ConnectionManager, Pool, PooledConnection},
+    PgConnection,
+    r2d2::{ConnectionManager, Pool, PooledConnection},
 };
 
 use crate::{error::app_error::AppError, utils::env::get_value_and_stop_if_not_exists};
@@ -19,9 +20,12 @@ pub fn create_db_pool() -> DbPool {
 }
 
 pub fn get_dbconn(pool: DbPool) -> Result<DbConn, (StatusCode, Json<AppError>)> {
-
-    let res: DbConn = pool.get()
-        .map_err(| _ | (StatusCode::INTERNAL_SERVER_ERROR, Json(AppError::new_internal_server_error())))?;
+    let res: DbConn = pool.get().map_err(|_| {
+        (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            Json(AppError::new_internal_server_error()),
+        )
+    })?;
 
     Ok(res)
 }
