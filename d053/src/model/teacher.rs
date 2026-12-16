@@ -4,15 +4,25 @@ use uuid::Uuid;
 use validator::Validate;
 
 use crate::{
-    model::users::Users,
-    schema::{rust_types::Especialization, teacher},
+    model::users::{Users, UsersPayload}, schema::{rust_types::Especialization, teacher},
 };
 
-#[derive(Queryable, Selectable, Insertable, Debug, Serialize, Associations)]
+#[derive(Queryable, Selectable, Insertable, Debug, Serialize, Associations, Clone, Copy)]
 #[diesel(table_name = teacher)]
 #[diesel(belongs_to(Users, foreign_key = user_id))]
 #[diesel(check_for_backend(diesel::pg::Pg))]
 pub struct Teacher {
-    user_id: Uuid,
-    area: Option<Especialization>,
+    pub user_id: Uuid,
+    pub area: Option<Especialization>,
+}
+
+#[derive(Insertable)]
+#[diesel(table_name = teacher)]
+pub struct TeacherPayload {
+    pub area: Option<Especialization>,
+}
+
+pub struct TeacherWithUser {
+    pub teacher: Teacher,
+    pub user: Users
 }

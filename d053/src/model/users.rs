@@ -23,7 +23,7 @@ pub struct UsersPayload {
     pub born_date: Option<NaiveDate>,
 }
 
-#[derive(Queryable, Selectable, Debug, Serialize, Validate)]
+#[derive(Queryable, Selectable, Debug, Serialize, Validate, Clone)]
 #[diesel(table_name = users)]
 #[diesel(check_for_backend(diesel::pg::Pg))]
 pub struct Users {

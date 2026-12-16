@@ -45,10 +45,10 @@ pub fn get_user_by_id(id_user: Uuid, conn: &mut DbConn) -> Result<Users, AppErro
     }
 }
 
-pub fn get_users(name_search: String, page: i64, conn: &mut DbConn) -> Result<Pagination<Users>, AppError> {
+pub fn get_users(name_search: &String, page: i64, conn: &mut DbConn) -> Result<Pagination<Users>, AppError> {
     let pagination = PaginationProps::new(Some(page));
     
-    let count: i64 = match users::table.count().get_result(conn) {
+    let count: i64 = match users::table.filter(name_user.like(name_search)).count().get_result(conn) {
         Ok(v) => v,
         Err(e) => {
             return Err(AppError::new_internal_server_error())
