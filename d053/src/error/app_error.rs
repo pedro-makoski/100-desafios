@@ -16,4 +16,11 @@ impl AppError {
             status: StatusCode::INTERNAL_SERVER_ERROR,
         }
     }
+
+    pub fn new_not_found_error() -> Self {
+        AppError {
+            message: "Não foi encontrado esse recurso",
+            status: StatusCode::NOT_FOUND
+        }
+    }
 }
