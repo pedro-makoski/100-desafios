@@ -34,25 +34,10 @@ pub async fn create_user_controller(
     }
 }
 
-pub async fn update_user_controller(
-    State(pool): State<DbPool>,
-    Json(data): Json<CreateUpdateUsersDto>,
-    Path(id): Path<Uuid>,
-) -> Result<(StatusCode, Json<GetUserDto>), (StatusCode, Json<AppError>)> {
-    let mut conn: DbConn = get_dbconn(pool)?;
-
-    let res = update_user_service(id, data, &mut conn);
-
-    match res {
-        Ok(v) => Ok((StatusCode::OK, Json(v))),
-        Err(e) => Err(e.to_tuple()),
-    }
-}
-
 pub async fn put_user_controller(
     State(pool): State<DbPool>,
-    Json(data): Json<CreateUpdateUsersDto>,
     Path(id): Path<Uuid>,
+    Json(data): Json<CreateUpdateUsersDto>,
 ) -> Result<(StatusCode, Json<GetUserDto>), (StatusCode, Json<AppError>)> {
     let mut conn: DbConn = get_dbconn(pool)?;
 

@@ -47,6 +47,7 @@ impl GetAlunoResponse {
     }
 }
 
+#[derive(Serialize)]
 pub struct GetAlunoResponseSample {
     pub classmate_id: Uuid,
     pub turm_name: Option<String>,

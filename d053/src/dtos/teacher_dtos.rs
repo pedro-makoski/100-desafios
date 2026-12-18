@@ -48,6 +48,7 @@ impl GetTeacherResponse {
     }
 }
 
+#[derive(Serialize)]
 pub struct GetTeacherResponseSample {
     pub teacher_id: Uuid,
     pub area: Option<Especialization>,
