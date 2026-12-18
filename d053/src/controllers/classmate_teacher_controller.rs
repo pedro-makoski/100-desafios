@@ -30,11 +30,11 @@ pub async fn create_classmate_teacher_controller(
 
 pub async fn get_classmates_of_teacher_controller(
     State(pool): State<DbPool>,
-    Path(aluno_id): Path<Uuid>,
+    Path(teacher_id): Path<Uuid>,
 ) -> Result<(StatusCode, Json<Vec<GetTeacherResponse>>), (StatusCode, Json<AppError>)> {
     let mut conn: DbConn = get_dbconn(pool)?;
 
-    let res = get_classmates_of_teacher_service(aluno_id, &mut conn);
+    let res = get_classmates_of_teacher_service(teacher_id, &mut conn);
 
     match res {
         Ok(v) => Ok((StatusCode::OK, Json(v))),
