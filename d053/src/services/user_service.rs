@@ -1,5 +1,5 @@
 use crate::{
-    db::{DbConn, DbPool, get_dbconn},
+    db::DbConn,
     dtos::users_dto::{CreateUpdateUsersDto, GetUserDto},
     error::app_error::AppError,
     repositories::user_repository::{delete_user, get_user_by_id, get_users, post_user, put_user},
@@ -44,7 +44,7 @@ pub fn update_user_service(
 }
 
 pub fn delete_user_service(id_user: Uuid, conn: &mut DbConn) -> Result<(), AppError> {
-    let user = get_user_by_id(id_user, conn)?;
+    let user: crate::models::users::Users = get_user_by_id(id_user, conn)?;
 
     delete_user(id_user, conn)
 }

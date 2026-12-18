@@ -1,11 +1,12 @@
+mod controllers;
 mod db;
+mod dtos;
 mod error;
 mod models;
 mod repositories;
 mod schema;
-mod utils;
-mod dtos;
 mod services;
+mod utils;
 
 fn main() {
     println!("Hello, world!");

@@ -1,3 +1,5 @@
+use serde::Serialize;
+
 const PAGE_SIZE_STANDART: i64 = 20;
 
 pub struct PaginationProps {
@@ -5,6 +7,7 @@ pub struct PaginationProps {
     pub page_size: i64,
 }
 
+#[derive(Serialize)]
 pub struct Pagination<T> {
     pub data: Vec<T>,
     pub total_elements: i64,
