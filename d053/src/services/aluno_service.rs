@@ -1,15 +1,9 @@
 use crate::{
     db::{DbConn, DbPool, get_dbconn},
-    dtos::{
-        alunos_dto::{GetAlunoResponse, GetAlunoResponseSample, PostAluno},
-        users_dto::{CreateUpdateUsersDto, GetUserDto},
-    },
+    dtos::alunos_dto::{GetAlunoResponse, GetAlunoResponseSample, PostAluno},
     error::app_error::AppError,
     models::aluno::AlunoWithUser,
-    repositories::{
-        aluno_repository::{get_aluno_by_id, list_alunos, post_aluno},
-        user_repository::{delete_user, get_user_by_id, get_users, post_user, put_user},
-    },
+    repositories::aluno_repository::{get_aluno_by_id, list_alunos, post_aluno},
     utils::pagination::Pagination,
 };
 use uuid::Uuid;
@@ -36,9 +30,9 @@ pub fn get_aluno_by_id_service(
     aluno_id: Uuid,
     conn: &mut DbConn,
 ) -> Result<GetAlunoResponse, AppError> {
-    let user = get_aluno_by_id(aluno_id, conn)?;
+    let aluno = get_aluno_by_id(aluno_id, conn)?;
 
-    Ok(GetAlunoResponse::from(&user))
+    Ok(GetAlunoResponse::from(&aluno))
 }
 
 pub fn list_alunos_service(

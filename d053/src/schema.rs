@@ -12,6 +12,7 @@ pub mod rust_types {
 
     #[derive(Clone, Copy, Debug, Eq, PartialEq, diesel::types::Enum, Serialize, Deserialize)]
     #[diesel(sql_type = super::sql_types::Especialization)]
+    #[serde(rename_all = "snake_case")]
     pub enum Especialization {
         #[diesel(rename = "nature_sciences")]
         NatureSciences,
