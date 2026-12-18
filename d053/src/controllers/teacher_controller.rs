@@ -52,7 +52,7 @@ pub async fn list_teachers_controller(
 ) -> Result<Json<Pagination<GetTeacherResponse>>, (StatusCode, Json<AppError>)> {
     let mut conn: DbConn = get_dbconn(pool)?;
 
-    let res = list_teacher_service(search_item.term, search_item.page, &mut conn);
+    let res = list_teacher_service(search_item.get_term(), search_item.get_page(), &mut conn);
 
     match res {
         Ok(v) => Ok(Json(v)),

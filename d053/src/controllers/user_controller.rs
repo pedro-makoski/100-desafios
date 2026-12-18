@@ -83,7 +83,7 @@ pub async fn list_users_controller(
 ) -> Result<Json<Pagination<GetUserDto>>, (StatusCode, Json<AppError>)> {
     let mut conn: DbConn = get_dbconn(pool)?;
 
-    let res = list_users_service(params.term, params.page, &mut conn);
+    let res = list_users_service(params.get_term(), params.get_page(), &mut conn);
 
     match res {
         Ok(r) => Ok(Json(r)),
