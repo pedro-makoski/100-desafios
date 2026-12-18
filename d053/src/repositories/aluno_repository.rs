@@ -5,6 +5,7 @@ use diesel::{
 use uuid::Uuid;
 
 use crate::models::aluno::{Aluno, AlunoPayload, AlunoWithUser};
+use crate::utils::coringate::coringate;
 use crate::{
     db::DbConn,
     error::app_error::AppError,
@@ -61,7 +62,7 @@ pub fn list_alunos(
     let query = || {
         aluno::table
             .inner_join(users::table)
-            .filter(users::name_user.like(search))
+            .filter(users::name_user.like(coringate(search)))
             .into_boxed()
     };
 
@@ -71,7 +72,7 @@ pub fn list_alunos(
 
     query()
         .select((Aluno::as_select(), Users::as_select()))
-        .limit(pagination.page)
+        .limit(pagination.page_size)
         .offset(pagination.calculate_offset())
         .load::<(Aluno, Users)>(conn)
         .map(|data| Pagination {

@@ -12,8 +12,15 @@ use crate::{
         users::{Users, UsersPayload},
     },
     repositories::user_repository::post_user,
-    schema::{aluno::table, teacher, teacher::dsl::*, users},
-    utils::pagination::{Pagination, PaginationProps},
+    schema::{
+        aluno::table,
+        teacher::{self, dsl::*},
+        users,
+    },
+    utils::{
+        coringate::coringate,
+        pagination::{Pagination, PaginationProps},
+    },
 };
 
 pub fn post_teacher(
@@ -63,7 +70,7 @@ pub fn list_teachers(
     let query = || {
         teacher::table
             .inner_join(users::table)
-            .filter(users::name_user.like(search))
+            .filter(users::name_user.like(coringate(search)))
             .into_boxed()
     };
 
@@ -73,7 +80,7 @@ pub fn list_teachers(
 
     query()
         .select((Teacher::as_select(), Users::as_select()))
-        .limit(pagination.page)
+        .limit(pagination.page_size)
         .offset(pagination.calculate_offset())
         .load::<(Teacher, Users)>(conn)
         .map(|data| Pagination {

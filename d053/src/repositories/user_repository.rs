@@ -6,7 +6,10 @@ use crate::{
     error::app_error::AppError,
     models::users::{Users, UsersPayload},
     schema::users::{self, dsl::*},
-    utils::pagination::{Pagination, PaginationProps},
+    utils::{
+        coringate::coringate,
+        pagination::{Pagination, PaginationProps},
+    },
 };
 
 pub fn post_user(user: UsersPayload, conn: &mut DbConn) -> Result<Users, AppError> {
@@ -56,7 +59,7 @@ pub fn get_users(
     let pagination = PaginationProps::new(Some(page));
 
     let count: i64 = match users::table
-        .filter(name_user.like(name_search))
+        .filter(name_user.like(coringate(name_search)))
         .count()
         .get_result(conn)
     {
@@ -65,7 +68,7 @@ pub fn get_users(
     };
 
     users::table
-        .filter(name_user.like(name_search))
+        .filter(name_user.like(coringate(name_search)))
         .select(Users::as_select())
         .limit(pagination.page_size)
         .offset(pagination.calculate_offset())
