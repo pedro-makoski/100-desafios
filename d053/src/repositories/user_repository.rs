@@ -2,7 +2,7 @@ use diesel::{OptionalExtension, QueryDsl, RunQueryDsl, SelectableHelper, TextExp
 use uuid::Uuid;
 
 use crate::{
-    db::{DbConn, DbPool}, error::app_error::AppError, model::users::{
+    db::{DbConn, DbPool}, error::app_error::AppError, models::users::{
         Users, UsersPayload
     }, schema::users::{self, dsl::*}, utils::pagination::{Pagination, PaginationProps}};
 

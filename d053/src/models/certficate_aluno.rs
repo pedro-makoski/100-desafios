@@ -2,7 +2,7 @@ use diesel::{Selectable, associations::{Associations, Identifiable}, deserialize
 use serde::Serialize;
 use uuid::Uuid;
 
-use crate::{model::aluno::Aluno, schema::certificate_aluno};
+use crate::{models::aluno::Aluno, schema::certificate_aluno};
 
 #[derive(Insertable, Queryable, Selectable, Debug, Serialize, Associations, Identifiable)]
 #[diesel(table_name = certificate_aluno)]

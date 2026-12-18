@@ -1,7 +1,7 @@
 use diesel::{RunQueryDsl, QueryDsl, SelectableHelper, associations::HasTable, prelude::*};
 use uuid::Uuid;
 
-use crate::{db::DbConn, error::app_error::AppError, model::{aluno::Aluno, classmate_teacher::ClassmateTeacher, teacher::Teacher}, repositories::{aluno_repository::get_aluno_by_id, teacher_repository::get_teacher_by_id}, schema::{classmate_teacher, teacher}};
+use crate::{db::DbConn, error::app_error::AppError, models::{aluno::Aluno, classmate_teacher::ClassmateTeacher, teacher::Teacher}, repositories::{aluno_repository::get_aluno_by_id, teacher_repository::get_teacher_by_id}, schema::{classmate_teacher, teacher}};
 
 pub fn post_classmate(data: ClassmateTeacher, conn: &mut DbConn) -> Result<ClassmateTeacher, AppError> {
     get_teacher_by_id(data.teacher_id, 

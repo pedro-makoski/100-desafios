@@ -4,7 +4,7 @@ use uuid::Uuid;
 use validator::Validate;
 
 use crate::{
-    model::users::{Users, UsersPayload}, schema::{rust_types::Especialization, teacher},
+    models::users::{Users, UsersPayload}, schema::{rust_types::Especialization, teacher},
 };
 
 #[derive(Queryable, Selectable, Insertable, Debug, Serialize, Associations, Clone, Copy, Identifiable)]

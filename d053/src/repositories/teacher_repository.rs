@@ -1,7 +1,7 @@
 use diesel::{OptionalExtension, QueryDsl, RunQueryDsl, SelectableHelper, TextExpressionMethods, associations::HasTable};
 use uuid::Uuid;
 
-use crate::{db::DbConn, error::app_error::AppError, model::{teacher::{Teacher, TeacherPayload, TeacherWithUser}, users::{Users, UsersPayload}}, repositories::user_repository::post_user, schema::{aluno::table, teacher, users, teacher::dsl::*}, utils::pagination::{Pagination, PaginationProps}};
+use crate::{db::DbConn, error::app_error::AppError, models::{teacher::{Teacher, TeacherPayload, TeacherWithUser}, users::{Users, UsersPayload}}, repositories::user_repository::post_user, schema::{aluno::table, teacher, users, teacher::dsl::*}, utils::pagination::{Pagination, PaginationProps}};
 
 pub fn post_teacher(teacher_data: TeacherPayload, user_payload: UsersPayload, conn: &mut DbConn) -> Result<Teacher, AppError> {
     let user = post_user(user_payload, conn)?;

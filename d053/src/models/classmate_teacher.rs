@@ -3,7 +3,7 @@ use serde::Serialize;
 use uuid::Uuid;
 
 use crate::{
-    model::{aluno::Aluno, teacher::Teacher},
+    models::{aluno::Aluno, teacher::Teacher},
     schema::classmate_teacher,
 };
 

@@ -10,7 +10,7 @@ pub type DbPool = Pool<ConnectionManager<PgConnection>>;
 pub type DbConn = PooledConnection<ConnectionManager<PgConnection>>;
 
 pub fn create_db_pool() -> DbPool {
-    let db_url = get_value_and_stop_if_not_exists("DATABASE_URL".to_string());
+    let db_url: String = get_value_and_stop_if_not_exists("DATABASE_URL".to_string());
 
     let manager = ConnectionManager::<PgConnection>::new(db_url);
 

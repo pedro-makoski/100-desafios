@@ -1,9 +1,11 @@
 mod db;
 mod error;
-mod model;
+mod models;
 mod repositories;
 mod schema;
 mod utils;
+mod dtos;
+mod services;
 
 fn main() {
     println!("Hello, world!");
