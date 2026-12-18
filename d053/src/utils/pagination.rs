@@ -19,7 +19,7 @@ pub struct Pagination<T> {
 impl PaginationProps {
     pub fn new(page: Option<i64>) -> Self {
         PaginationProps {
-            page: page.unwrap_or(0),
+            page: page.unwrap_or(1),
             page_size: PAGE_SIZE_STANDART,
         }
     }

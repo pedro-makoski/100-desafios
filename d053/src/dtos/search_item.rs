@@ -12,6 +12,6 @@ impl SearchItem {
     }
 
     pub fn get_page(&self) -> i64 {
-        self.page.clone().unwrap_or(0)
+        self.page.clone().unwrap_or(1)
     }
 }

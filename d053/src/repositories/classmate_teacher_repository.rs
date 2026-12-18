@@ -25,7 +25,7 @@ pub fn post_classmate_teacher(
         .values(&data)
         .returning(ClassmateTeacher::as_select())
         .get_result(conn)
-        .map_err(|_| AppError::new_internal_server_error())
+        .map_err(|e| AppError::new_internal_server_error(Some(e)))
 }
 
 pub fn get_classmates_of_teacher(
@@ -44,5 +44,5 @@ pub fn get_classmates_of_teacher(
                 .map(|(teacher, user)| TeacherWithUser { teacher, user })
                 .collect()
         })
-        .map_err(|_| AppError::new_internal_server_error())
+        .map_err(|e| AppError::new_internal_server_error(Some(e)))
 }

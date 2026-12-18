@@ -1,6 +1,7 @@
 use std::fmt::format;
 
 use axum::{Json, http::StatusCode};
+use diesel::result::Error;
 use serde::Serialize;
 use validator::ValidationErrors;
 
@@ -13,7 +14,14 @@ pub struct AppError {
 }
 
 impl AppError {
-    pub fn new_internal_server_error() -> Self {
+    pub fn new_internal_server_error(e: Option<Error>) -> Self {
+        if let Some(v) = e {
+            return AppError {
+                message: v.to_string(),
+                status: StatusCode::INTERNAL_SERVER_ERROR,
+            };
+        }
+
         AppError {
             message: "Internal Server Error".to_string(),
             status: StatusCode::INTERNAL_SERVER_ERROR,

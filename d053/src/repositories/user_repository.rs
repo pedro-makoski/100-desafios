@@ -2,16 +2,19 @@ use diesel::{OptionalExtension, QueryDsl, RunQueryDsl, SelectableHelper, TextExp
 use uuid::Uuid;
 
 use crate::{
-    db::{DbConn, DbPool}, error::app_error::AppError, models::users::{
-        Users, UsersPayload
-    }, schema::users::{self, dsl::*}, utils::pagination::{Pagination, PaginationProps}};
+    db::{DbConn, DbPool},
+    error::app_error::AppError,
+    models::users::{Users, UsersPayload},
+    schema::users::{self, dsl::*},
+    utils::pagination::{Pagination, PaginationProps},
+};
 
 pub fn post_user(user: UsersPayload, conn: &mut DbConn) -> Result<Users, AppError> {
     diesel::insert_into(users::table)
         .values(&user)
         .returning(Users::as_returning())
         .get_result(conn)
-        .map_err(| _ | AppError::new_internal_server_error())
+        .map_err(|e| AppError::new_internal_server_error(Some(e)))
 }
 
 pub fn put_user(id_user: Uuid, user: UsersPayload, conn: &mut DbConn) -> Result<Users, AppError> {
@@ -19,18 +22,18 @@ pub fn put_user(id_user: Uuid, user: UsersPayload, conn: &mut DbConn) -> Result<
         .set(&user)
         .returning(Users::as_returning())
         .get_result(conn)
-        .map_err(| _ | AppError::new_internal_server_error())
+        .map_err(|e| AppError::new_internal_server_error(Some(e)))
 }
 
 pub fn delete_user(id_user: Uuid, conn: &mut DbConn) -> Result<(), AppError> {
     diesel::delete(users.find(id_user))
         .execute(conn)
-        .map(| v | ())
-        .map_err(| _ | AppError::new_internal_server_error())
+        .map(|v| ())
+        .map_err(|e| AppError::new_internal_server_error(Some(e)))
 }
 
 pub fn get_user_by_id(id_user: Uuid, conn: &mut DbConn) -> Result<Users, AppError> {
-    let res= users::table
+    let res = users::table
         .find(id_user)
         .select(Users::as_select())
         .first(conn)
@@ -39,20 +42,26 @@ pub fn get_user_by_id(id_user: Uuid, conn: &mut DbConn) -> Result<Users, AppErro
     match res {
         Ok(r) => match r {
             Some(v) => Ok(v),
-            None => Err(AppError::new_not_found_error())
+            None => Err(AppError::new_not_found_error()),
         },
-        Err(_) => Err(AppError::new_internal_server_error())
+        Err(e) => Err(AppError::new_internal_server_error(Some(e))),
     }
 }
 
-pub fn get_users(name_search: &String, page: i64, conn: &mut DbConn) -> Result<Pagination<Users>, AppError> {
+pub fn get_users(
+    name_search: &String,
+    page: i64,
+    conn: &mut DbConn,
+) -> Result<Pagination<Users>, AppError> {
     let pagination = PaginationProps::new(Some(page));
-    
-    let count: i64 = match users::table.filter(name_user.like(name_search)).count().get_result(conn) {
+
+    let count: i64 = match users::table
+        .filter(name_user.like(name_search))
+        .count()
+        .get_result(conn)
+    {
         Ok(v) => v,
-        Err(e) => {
-            return Err(AppError::new_internal_server_error())
-        }
+        Err(e) => return Err(AppError::new_internal_server_error(Some(e))),
     };
 
     users::table
@@ -61,12 +70,12 @@ pub fn get_users(name_search: &String, page: i64, conn: &mut DbConn) -> Result<P
         .limit(pagination.page_size)
         .offset(pagination.calculate_offset())
         .load(conn)
-        .map(| v | Pagination::<Users>{
+        .map(|v| Pagination::<Users> {
             data: v,
             page: pagination.page,
             size_page: pagination.page_size,
             total_elements: count,
-            total_pages: pagination.get_total_pages(count)
+            total_pages: pagination.get_total_pages(count),
         })
-        .map_err(| _ | AppError::new_internal_server_error())
+        .map_err(|e| AppError::new_internal_server_error(Some(e)))
 }

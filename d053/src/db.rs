@@ -23,7 +23,7 @@ pub fn get_dbconn(pool: DbPool) -> Result<DbConn, (StatusCode, Json<AppError>)> 
     let res: DbConn = pool.get().map_err(|_| {
         (
             StatusCode::INTERNAL_SERVER_ERROR,
-            Json(AppError::new_internal_server_error()),
+            Json(AppError::new_internal_server_error(None)),
         )
     })?;
 
