@@ -2,7 +2,10 @@ use uuid::Uuid;
 
 use crate::{
     db::DbConn,
-    dtos::{classmate_teacher_dto::ClassmateTeacherDto, teacher_dtos::GetTeacherResponse},
+    dtos::{
+        alunos_dto::GetAlunoResponse, classmate_teacher_dto::ClassmateTeacherDto,
+        teacher_dtos::GetTeacherResponse,
+    },
     error::app_error::AppError,
     models::teacher::Teacher,
     repositories::{
@@ -27,13 +30,13 @@ pub fn create_classmate_teacher_service(
 pub fn get_classmates_of_teacher_service(
     teacher_id: Uuid,
     conn: &mut DbConn,
-) -> Result<Vec<GetTeacherResponse>, AppError> {
+) -> Result<Vec<GetAlunoResponse>, AppError> {
     get_teacher_by_id(teacher_id, conn)?;
 
     let res = get_classmates_of_teacher(teacher_id, conn)?;
 
     Ok(res
         .into_iter()
-        .map(|v| GetTeacherResponse::from(&v))
+        .map(|v| GetAlunoResponse::from(&v))
         .collect())
 }
