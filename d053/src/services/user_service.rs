@@ -55,7 +55,7 @@ pub fn get_user_by_id_service(id_user: Uuid, conn: &mut DbConn) -> Result<GetUse
     Ok(GetUserDto::from(user))
 }
 
-pub fn list_users(
+pub fn list_users_service(
     term: String,
     page: i64,
     conn: &mut DbConn,
